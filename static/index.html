@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PayScope · San Francisco Salary Estimator</title>
+  <meta name="description" content="Estimate yearly pay for any San Francisco city job, with real pay ranges and a live 3D skyline." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="brand"><span class="logo">◆</span> Pay<b>Scope</b> <small>SF</small></div>
+    <div class="pills" id="pills"><span class="pill">Loading model…</span></div>
+    <a class="nav-link" href="/docs" target="_blank" rel="noopener">API docs ↗</a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">San Francisco public payroll · 2011 – 2014 · 148k records</p>
+      <h1>What does the city <span class="grad">really pay?</span></h1>
+      <p class="lead">Type any city job title. A gradient-boosted model trained on four years of San Francisco
+        payroll estimates the total yearly pay, and shows you the real range people in that job earned.</p>
+
+      <form class="search-box" id="form" autocomplete="off">
+        <div class="combo">
+          <input id="job" placeholder="Job title — e.g. Registered Nurse, Firefighter, Police Officer…" aria-label="Job title" />
+          <ul class="suggest" id="suggest" role="listbox"></ul>
+        </div>
+        <div class="years" id="years" role="radiogroup" aria-label="Year"></div>
+        <button class="cta" type="submit">Estimate <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="chips" id="quick"></div>
+    </section>
+
+    <section class="result panel" id="result" hidden aria-live="polite">
+      <div class="headline">
+        <div>
+          <p class="label" id="rTitle">—</p>
+          <div class="big">$<span id="rPay">0</span><small>/ year</small></div>
+          <p class="muted" id="rSub">—</p>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>vs city median</span><b id="kVs">—</b></div>
+          <div class="kpi"><span>City percentile</span><b id="kPct">—</b></div>
+          <div class="kpi"><span>People in this job</span><b id="kN">—</b></div>
+        </div>
+      </div>
+
+      <div class="range">
+        <div class="range-head"><h3>Where it sits in the real pay range</h3><span class="legend"><i class="l-box"></i>middle 50% <i class="l-pred"></i>estimate <i class="l-city"></i>city median</span></div>
+        <div class="range-track" id="rangeTrack">
+          <div class="r-whisker" id="rWhisker"></div>
+          <div class="r-box" id="rBox"></div>
+          <div class="r-city" id="rCity"></div>
+          <div class="r-pred" id="rPred"></div>
+        </div>
+        <div class="range-scale" id="rScale"></div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <h3>Average pay breakdown</h3>
+          <div class="stack" id="stack"></div>
+          <ul class="stack-legend" id="stackLegend"></ul>
+        </div>
+        <div>
+          <h3>Median pay by year</h3>
+          <div class="years-chart" id="trend"></div>
+        </div>
+        <div>
+          <h3>Jobs that pay about the same</h3>
+          <ul class="similar" id="similar"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Honest model, honest numbers</h2>
+        <p class="muted">The first notebook predicted <code>TotalPay</code> from BasePay + Overtime + Other — which add up to
+          TotalPay by definition, so every model scored a fake R² of 1.00. PayScope only uses what you know up front:
+          <b>job title + year</b>.</p>
+        <div class="bars" id="scoreboard"></div>
+        <p class="tiny">R² on a held-out 20% test set. MAE = average error in dollars. Pay within one job title varies a lot
+          (part-time, overtime, partial years), which is why the range above matters as much as the estimate.</p>
+      </div>
+      <div class="panel">
+        <h2>Best-paid jobs in the city</h2>
+        <p class="muted">Median total pay, job titles with at least 20 employees.</p>
+        <div class="bars" id="topJobs"></div>
+      </div>
+    </section>
+
+    <section class="panel how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Clean</b> Drop empty columns, rows with no base pay and zero/negative pay; merge 2,154 title spellings into 1,528 jobs.</li>
+        <li><b>Encode</b> A cross-fitted TargetEncoder turns each job title into a pay level the model can learn from.</li>
+        <li><b>Learn</b> HistGradientBoosting learns pay from job level + year, compared against job-median baselines.</li>
+        <li><b>Serve</b> FastAPI serves <code>/api/predict</code> and <code>/api/jobs</code>; this page draws the city in three.js.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">PayScope · scikit-learn, FastAPI & three.js · data: San Francisco employee compensation (public records)</footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

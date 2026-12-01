@@ -1,0 +1,39 @@
+# environments
+.venv/
+venv/
+env/
+.conda/
+
+# secrets
+.env
+.env.*
+*.pem
+*.key
+
+# data (the csv is committed so the project is reproducible)
+data/*.zip
+
+# python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# node
+node_modules/
+
+# temp / OS / logs
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local tooling
+.claude/
+.vscode/
+.idea/

@@ -1,0 +1,16 @@
+.venv/
+.conda/
+.git/
+.claude/
+data/
+notebooks/
+tests/
+docs/
+scripts/
+**/__pycache__/
+**/*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+run.bat
+*.md
+!README.md

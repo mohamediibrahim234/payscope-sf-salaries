@@ -1,0 +1,114 @@
+{
+  "project": "PayScope - San Francisco Salary Estimator",
+  "model": "HistGradientBoostingRegressor + TargetEncoder",
+  "target": "TotalPay",
+  "features": [
+    "JobKey",
+    "Year"
+  ],
+  "years": [
+    2011,
+    2012,
+    2013,
+    2014
+  ],
+  "test_metrics": {
+    "r2": 0.6957,
+    "mae": 18979.48,
+    "median_ae": 12033.04
+  },
+  "baselines": {
+    "job_mean": {
+      "r2": 0.6939,
+      "mae": 19050.6,
+      "median_ae": 12246.12
+    },
+    "job_median": {
+      "r2": 0.6715,
+      "mae": 17869.76,
+      "median_ae": 8777.58
+    }
+  },
+  "n_rows": 147968,
+  "n_jobs": 1528,
+  "city": {
+    "median_total_pay": 71666,
+    "mean_total_pay": 75097,
+    "by_year": {
+      "2011": {
+        "median": 68218,
+        "mean": 71750,
+        "count": 36156
+      },
+      "2012": {
+        "median": 70753,
+        "mean": 74164,
+        "count": 36741
+      },
+      "2013": {
+        "median": 75253,
+        "mean": 78808,
+        "count": 37001
+      },
+      "2014": {
+        "median": 72414,
+        "mean": 75569,
+        "count": 38070
+      }
+    }
+  },
+  "top_paid_jobs": [
+    {
+      "title": "Deputy Chief 3",
+      "median": 274824,
+      "count": 20
+    },
+    {
+      "title": "Battalion Chief, Fire Suppress",
+      "median": 257870,
+      "count": 63
+    },
+    {
+      "title": "Battlion Chief, Fire Suppressi",
+      "median": 233606,
+      "count": 36
+    },
+    {
+      "title": "Battalion Chief, (Fire Department)",
+      "median": 221049,
+      "count": 45
+    },
+    {
+      "title": "Captain 3",
+      "median": 212534,
+      "count": 101
+    },
+    {
+      "title": "Dep Dir V",
+      "median": 202562,
+      "count": 50
+    },
+    {
+      "title": "Supervising Physician Spec",
+      "median": 202430,
+      "count": 52
+    },
+    {
+      "title": "Manager VIII",
+      "median": 201953,
+      "count": 97
+    },
+    {
+      "title": "Assistant Chief Attorney 2",
+      "median": 199747,
+      "count": 23
+    },
+    {
+      "title": "Captain III (Police Department)",
+      "median": 198884,
+      "count": 37
+    }
+  ],
+  "sklearn_version": "1.9.1",
+  "trained_at": "2026-12-01T01:59:27+00:00"
+}
