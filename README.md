@@ -62,9 +62,14 @@ docker build -t payscope .
 docker run -p 7860:7860 payscope
 ```
 
-### Deploy to Hugging Face Spaces (free)
-Create a new Space → SDK **Docker** → push this repo to it. The Dockerfile listens on port 7860 as a non-root user, as Spaces expects.
-On Render / Railway, create a Web Service from this repo; they detect the Dockerfile and set `$PORT` automatically.
+### Deploy live (Render, free)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/mohamediibrahim234/payscope-sf-salaries)
+
+`render.yaml` runs the real FastAPI server from the Dockerfile on Render's free plan (health check on `/health`,
+auto-deploy on every push). Free instances sleep after ~15 min without traffic; the first request then takes ~1 min.
+
+The same image also runs on Hugging Face Docker Spaces (`python scripts/deploy_hf_space.py`, needs HF PRO),
+Railway, Koyeb or any Docker host — it listens on `$PORT` (default 7860) as a non-root user.
 
 ## API
 

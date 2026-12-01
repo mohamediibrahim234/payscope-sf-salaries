@@ -1,0 +1,10 @@
+# Render Blueprint - runs the FastAPI server (Dockerfile) on Render's free plan.
+# One-click: https://render.com/deploy?repo=https://github.com/mohamediibrahim234/payscope-sf-salaries
+services:
+  - type: web
+    name: payscope-sf-salaries
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
